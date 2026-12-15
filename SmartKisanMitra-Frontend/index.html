@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Kisan Mitra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🌿</div>
+    <div><strong>Smart Kisan Mitra</strong><span>Sahi Fasal, Sahi Samay, Zyada Munafa</span></div>
+  </div>
+  <nav>
+    <a class="active" href="#home">Home</a>
+    <a href="#advisor">Crop Advisor</a>
+    <a href="#weather">Weather</a>
+    <a href="#mandi">Mandi Rates</a>
+    <a href="#assistant">AI Assistant</a>
+  </nav>
+  <div class="profile">🔔 <span class="avatar">👤</span> Ram Kumar ▾</div>
+</header>
+
+<main class="layout" id="home">
+  <aside class="sidebar">
+    <div class="side-brand"><span>🌿</span><div><b>Smart<br>Kisan Mitra</b></div></div>
+    <a class="side-link active" href="#home">⌂ <span>Dashboard</span></a>
+    <a class="side-link" href="#advisor">🌱 <span>Crop Advisor</span></a>
+    <a class="side-link" href="#weather">☁ <span>Weather</span></a>
+    <a class="side-link" href="#profit">▣ <span>Profit Calculator</span></a>
+    <a class="side-link" href="#mandi">▤ <span>Mandi Rates</span></a>
+    <a class="side-link" href="#assistant">✦ <span>AI Assistant</span></a>
+    <a class="side-link" href="#disease">🍃 <span>Disease Detection</span></a>
+    <a class="side-link" href="#farm">⌂ <span>My Farm</span></a>
+    <a class="side-link" href="#settings">⚙ <span>Settings</span></a>
+  </aside>
+
+  <section class="content">
+    <section class="hero" id="dashboard">
+      <div class="hero-image">
+        <div class="hero-overlay">
+          <div class="location-pill">📍 Kanpur, Uttar Pradesh <button>Change Location</button></div>
+          <div class="hero-copy">
+            <h1>Smart Kisan Mitra</h1>
+            <p>AI Powered Farming Intelligence Platform</p>
+            <div class="hero-tags"><span>✓ Better Decisions</span><span>✓ Higher Profits</span><span>✓ Sustainable Future</span></div>
+            <div class="quote">“किसान की तरक्की,<br>देश की समृद्धि”</div>
+          </div>
+        </div>
+      </div>
+      <div class="weather-card">
+        <div class="date">Mon, 26 May 2025 &nbsp; | &nbsp; 10:30 AM</div>
+        <div class="temp-row"><div class="sun">🌤️</div><strong>28°C</strong></div>
+        <div class="weather-stats"><span>💧 Humidity <b>75%</b></span><span>💨 Wind Speed <b>12 km/h</b></span></div>
+        <div class="alert">⚠ Heavy rain expected tomorrow<br><small>Consider delaying harvesting activities</small></div>
+      </div>
+    </section>
+
+    <section class="quick-grid">
+      <a class="quick-card green" href="#advisor"><b>🌱 Crop Advisor</b><span>Get best crop recommendations for your farm</span>›</a>
+      <a class="quick-card yellow" href="#profit"><b>▣ Profit Calculator</b><span>Estimate your yield and profit</span>›</a>
+      <a class="quick-card blue" href="#weather"><b>☁ Weather Forecast</b><span>Live weather & alerts for your area</span>›</a>
+      <a class="quick-card purple" href="#mandi"><b>🏪 Mandi Rates</b><span>Check latest market prices near you</span>›</a>
+    </section>
+
+    <section class="panel" id="residue-market">
+      <div class="section-title">
+        <div><h2>♻ Crop Residue Marketplace</h2><p>Backend se available crop residue listings dekhein ya apni listing post karein.</p></div>
+        <button class="outline" type="button" onclick="loadResidues()">Refresh listings</button>
+      </div>
+      <p id="marketStatus" role="status" aria-live="polite"></p>
+      <form id="farmerRegisterForm">
+        <h3>Create a farmer account</h3>
+        <div class="form-row">
+          <label>Name<input id="farmerName" required maxlength="100"></label>
+          <label>Email<input id="farmerEmail" type="email" required maxlength="150"></label>
+          <label>Password<input id="farmerPassword" type="password" required minlength="8" autocomplete="new-password"></label>
+          <button class="primary" type="submit">Register farmer</button>
+        </div>
+      </form>
+      <div class="two-col">
+        <div>
+          <h3>Available listings</h3>
+          <div id="residueResults" class="crop-grid"></div>
+        </div>
+        <form id="residueForm">
+          <h3>Post crop residue</h3>
+          <div class="inputs">
+            <label>Farmer ID<input id="residueFarmerId" type="number" min="1" required></label>
+            <label>Material name<input id="residueMaterialName" required maxlength="120"></label>
+            <label>Quantity<input id="residueQuantity" type="number" min="0.01" step="any" required></label>
+            <label>Unit<input id="residueUnit" placeholder="KG" required maxlength="30"></label>
+            <label>Price per unit (₹)<input id="residuePrice" type="number" min="0" step="any" required></label>
+            <label>Location<input id="residueLocation" required maxlength="150"></label>
+            <label>Category<select id="residueCategory"><option value="">No category</option></select></label>
+            <label>Description<textarea id="residueDescription" rows="3" maxlength="1000"></textarea></label>
+            <button class="primary full" type="submit">Post listing</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel" id="advisor">
+      <div class="section-title"><div><h2>🌱 Crop Advisor</h2><p>Get personalized crop recommendations based on your soil, location and season.</p></div><span class="section-icon">🌾</span></div>
+      <div class="form-row">
+        <label>Soil Type<select id="soil"><option>Loamy</option><option>Clay</option><option>Sandy</option></select></label>
+        <label>Location<select id="location"><option>Kanpur, Uttar Pradesh</option><option>Jhansi, Uttar Pradesh</option><option>Lucknow, Uttar Pradesh</option></select></label>
+        <label>Season<select id="season"><option value="Rabi">Rabi (Oct - Mar)</option><option value="Kharif">Kharif (Jun - Oct)</option></select></label>
+        <button class="primary" onclick="getRecommendations()">🔎 Get Recommendations</button>
+      </div>
+      <p id="advisorStatus" role="status" aria-live="polite"></p>
+      <small>Yield and sowing windows are general guidance, not guaranteed results. Confirm locally before planting.</small>
+      <h3>Recommended Crops for You</h3>
+      <div class="crop-grid" id="cropResults">
+        <div class="crop-card"><div class="crop-img wheat"></div><span class="badge">✓ Best Match</span><h3>Wheat</h3><small>Expected Yield</small><b>20-25 Quintal/Acre</b><small>Duration</small><b>140-150 days</b><small>Expected Profit</small><b>₹45,000 / Acre</b><button>View Details</button></div>
+        <div class="crop-card"><div class="crop-img potato"></div><span class="badge profit">◉ High Profit</span><h3>Potato</h3><small>Expected Yield</small><b>100-120 Quintal/Acre</b><small>Duration</small><b>90-110 days</b><small>Expected Profit</small><b>₹60,000 / Acre</b><button>View Details</button></div>
+        <div class="crop-card"><div class="crop-img mustard"></div><span class="badge good">◉ Good Option</span><h3>Mustard</h3><small>Expected Yield</small><b>8-10 Quintal/Acre</b><small>Duration</small><b>120-130 days</b><small>Expected Profit</small><b>₹35,000 / Acre</b><button>View Details</button></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <section class="panel" id="profit">
+        <div class="section-title"><div><h2>▣ Profit Calculator</h2><p>Estimate your investment, yield and profit before you sow.</p></div></div>
+        <div class="profit-layout">
+          <div class="inputs">
+            <label>Area (in Acre)<input id="area" type="number" value="5"></label>
+            <label>Crop Type<select id="cropType"><option>Wheat</option><option>Potato</option><option>Mustard</option></select></label>
+            <label>Expected Yield (Quintal/Acre)<input id="yield" type="number" value="22"></label>
+            <label>Estimated Cost (₹)<input id="cost" type="number" value="50000"></label>
+            <label>Market Price (₹/Quintal)<input id="price" type="number" value="2500"></label>
+            <button class="primary full" onclick="calculateProfit()">Calculate Profit</button>
+          </div>
+          <div class="profit-result"><h3>Profit Analysis</h3><div class="donut"><span id="profitValue">₹2,25,000</span><small>Estimated Profit</small></div><div class="result-list"><span>Total Production <b id="production">110 Quintal</b></span><span>Total Revenue <b id="revenue">₹2,75,000</b></span><span>Total Cost <b id="totalCost">₹50,000</b></span><span>Net Profit <b id="netProfit">₹2,25,000</b></span></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="weather">
+        <div class="section-title"><div><h2>☁ Weather Forecast</h2><p>Live weather updates and forecast for your farming decisions.</p></div><button class="outline" onclick="loadWeather()">7 Day Forecast</button></div>
+        <div class="weather-big"><div><b>📍 Kanpur, Uttar Pradesh</b><small>Mon, 26 May 2025 | 10:30 AM</small></div><strong>28°C</strong><span>🌤️ Partly Cloudy</span></div>
+        <div class="metric-grid"><div>💧<b>75%</b><small>Humidity</small></div><div>💨<b>12 km/h</b><small>Wind Speed</small></div><div>◉<b>1012 hPa</b><small>Pressure</small></div><div>◌<b>8 km</b><small>Visibility</small></div></div>
+        <div class="alert large">⚠ <b>Heavy rain expected tomorrow</b><br><small>Consider delaying harvesting activities.</small></div>
+      </section>
+    </section>
+
+    <section class="panel" id="mandi">
+      <div class="section-title"><div><h2>🏪 Mandi Rates</h2><p>Latest market prices from nearby mandis.</p></div></div>
+      <div class="form-row compact"><label>Select Crop<select id="mandiCrop"><option>Wheat</option><option>Potato</option></select></label><label>Select State<select><option>Uttar Pradesh</option></select></label><label>Select District<select><option>Kanpur</option><option>Lucknow</option></select></label><button class="primary" onclick="loadMandi()">Get Prices</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Mandi Name</th><th>Minimum Price (₹/Qt)</th><th>Maximum Price (₹/Qt)</th><th>Modal Price (₹/Qt)</th><th>Trend</th></tr></thead><tbody id="mandiBody"><tr><td>Kanpur Mandi</td><td>2400</td><td>2600</td><td>2500</td><td class="up">▲ +6%</td></tr><tr><td>Unnao Mandi</td><td>2300</td><td>2550</td><td>2450</td><td class="up">▲ +4%</td></tr><tr><td>Lucknow Mandi</td><td>2350</td><td>2580</td><td>2480</td><td class="up">▲ +2%</td></tr></tbody></table></div>
+      <div class="chart"><span style="height:35%">20 May</span><span style="height:48%">21 May</span><span style="height:58%">22 May</span><span style="height:51%">23 May</span><span style="height:67%">24 May</span><span style="height:72%">25 May</span><span style="height:82%">26 May</span></div>
+    </section>
+
+    <section class="two-col">
+      <section class="panel" id="assistant">
+        <div class="section-title"><div><h2>🤖 AI Assistant</h2><p>Ask anything about farming in natural language (Hindi/English).</p></div></div>
+        <div class="chat" id="chat"><div class="bot">🌱 <b>Kisan AI</b><br><span>हां, बताइए मैं खेती के बारे में आपकी कैसे मदद कर सकता हूं?</span></div></div>
+        <div class="suggestions"><button onclick="ask('Mere wheat crop ke liye kya karun?')">गेहूं के लिए क्या करें?</button><button onclick="ask('Barish ke samay kya karna chahiye?')">बारिश में क्या करें?</button><button onclick="ask('Mandi rate kaise check karein?')">मंडी की दरें कैसे देखें?</button></div>
+        <div class="chat-input"><input id="question" placeholder="Type your message in Hindi or English..."><button onclick="sendQuestion()">➤</button></div>
+      </section>
+
+      <section class="panel" id="disease">
+        <div class="section-title"><div><h2>🍃 Disease Detection</h2><p>Upload a leaf image to detect diseases and get treatment suggestions.</p></div></div>
+        <div class="disease-box"><label class="upload"><input type="file" id="leafFile" accept="image/*" onchange="showFile(this)">☁<b>Drag & drop leaf image here</b><small>or</small><strong>Choose File</strong><small>Supports: JPG, PNG (Max 5MB)</small></label><div class="diagnosis"><span class="badge">Leaf Blight</span><h3>Confidence: 92%</h3><p><b>Disease:</b> Leaf Blight</p><p><b>Cause:</b> Fungal infection</p><p><b>Solution:</b></p><ul><li>Use recommended fungicide</li><li>Improve field drainage</li><li>Avoid overhead irrigation</li><li>Remove infected leaves</li></ul></div></div>
+      </section>
+    </section>
+
+    <section class="panel" id="farm"><div class="section-title"><div><h2>🚜 My Farm</h2><p>Manage your farm details for better recommendations.</p></div></div><div class="form-row"><label>Area (Acre)<input id="farmArea" type="number" value="5"></label><label>Soil Type<select><option>Loamy</option><option>Clay</option><option>Sandy</option></select></label><label>Village<input value="Kanpur"></label><label>State<input value="Uttar Pradesh"></label><button class="primary" onclick="saveFarm()">Save Farm</button></div><p id="farmMsg" class="success"></p></section>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
